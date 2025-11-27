@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Student Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+  <nav class="navbar navbar-light bg-white border-bottom">
+    <div class="container">
+      <span class="navbar-brand">Placement System</span>
+      <div>
+        <button id="logoutBtn" class="btn btn-outline-secondary btn-sm">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <h3 id="welcome">Welcome, Student</h3>
+
+    <div class="card my-3">
+      <div class="card-body">
+        <h5 class="card-title">Student Details</h5>
+
+        <form id="studentForm">
+          <input type="hidden" id="studentId" />
+
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input id="name" class="form-control"/>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Qualification</label>
+            <input id="qualification" class="form-control"/>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Course</label>
+            <input id="course" class="form-control"/>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Year of Passing</label>
+            <input id="yearOfPassing" class="form-control"/>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Hall Ticket</label>
+            <input id="hallTicket" class="form-control"/>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Certificate (PDF/JPG)</label>
+            <input id="certificate" type="file" class="form-control"/>
+            <button id="uploadCertBtn" type="button" class="btn btn-sm btn-secondary mt-2">Upload Certificate</button>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button id="saveBtn" type="button" class="btn btn-primary">Save</button>
+            <button id="loadBtn" type="button" class="btn btn-outline-secondary">Load My Details</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+    <div id="savedSection" class="d-none">
+      <h5>Saved Info</h5>
+      <pre id="savedJson"></pre>
+      <a id="downloadCertLink" class="btn btn-sm btn-success d-none" href="#" download>Download Certificate</a>
+    </div>
+
+  </div>
+
+  <script src="assets/js/student.js"></script>
+</body>
+</html>

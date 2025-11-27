@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Certificate</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body>
+
+<div class="container mt-4">
+    <h3>Upload Certificate</h3>
+
+    <input type="file" id="file" class="form-control mt-3">
+
+    <button class="btn btn-success mt-3" onclick="upload()">Upload</button>
+
+    <p id="msg" class="text-success mt-3"></p>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+
+<script>
+async function upload() {
+    let user = getUser();
+    let f = file.files[0];
+
+    let res = await uploadCertificate(user.id, f);
+
+    msg.innerText = "Certificate Uploaded Successfully!";
+}
+</script>
+
+</body>
+</html>
